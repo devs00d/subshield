@@ -66,14 +66,22 @@ export function UploadForm({
           addFiles(Array.from(event.dataTransfer.files))
         }}
         className={cn(
-          "flex min-h-36 cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed p-4 text-center focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 hover:bg-muted/50",
-          dragging && "border-foreground bg-muted/50",
+          "flex min-h-36 cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed p-4 text-center transition duration-200 focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 hover:bg-muted/50 active:scale-[0.99]",
+          // Ignoring the children keeps dragleave from firing while still inside.
+          dragging &&
+            "animate-drop-target border-blue-500 bg-blue-50 *:pointer-events-none hover:bg-blue-50",
           uploading && "pointer-events-none opacity-50"
         )}
       >
-        <Upload className="size-6" aria-hidden />
+        <Upload
+          className={cn(
+            "size-6 transition duration-200",
+            dragging && "-translate-y-1 scale-110 text-blue-600"
+          )}
+          aria-hidden
+        />
         <span className="text-base font-medium">
-          Choose a file or take a photo
+          {dragging ? "Drop to add" : "Choose a file or take a photo"}
         </span>
         <span className="text-sm text-muted-foreground">
           PDF, JPG or PNG. Up to {MAX_FILES} files, 10 MB each.
@@ -98,7 +106,10 @@ export function UploadForm({
           {files.map((file, index) => {
             const percent = Math.round((progress?.[index] ?? 0) * 100)
             return (
-              <li key={index} className="rounded-lg border p-2 pl-3">
+              <li
+                key={index}
+                className="animate-in rounded-lg border p-2 pl-3 duration-200 fade-in-0 slide-in-from-top-1"
+              >
                 <div className="flex min-h-11 items-center gap-3">
                   <FileText className="size-5 shrink-0" aria-hidden />
                   <span className="min-w-0 flex-1 truncate text-sm">

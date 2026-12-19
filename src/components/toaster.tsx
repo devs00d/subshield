@@ -6,6 +6,9 @@ import { useSyncExternalStore } from "react"
 
 type Item = { id: number; message: string }
 
+/** Matches the closing animation below. */
+const CLOSE_MS = 200
+
 const NONE: Item[] = []
 let items = NONE
 let nextId = 0
@@ -39,14 +42,18 @@ export function Toaster() {
         <Toast.Root
           key={id}
           onOpenChange={(open) => {
-            if (!open) update(items.filter((item) => item.id !== id))
+            if (open) return
+            setTimeout(
+              () => update(items.filter((item) => item.id !== id)),
+              CLOSE_MS
+            )
           }}
-          className="flex items-start gap-3 rounded-lg border border-destructive/40 bg-background p-4 text-sm shadow-lg"
+          className="flex items-start gap-3 rounded-lg border border-destructive/40 bg-background p-4 text-sm shadow-lg duration-200 ease-out data-open:animate-in data-open:fade-in-0 data-open:slide-in-from-bottom-4 data-closed:animate-out data-closed:fill-mode-forwards data-closed:fade-out-0 data-closed:slide-out-to-right-8"
         >
           <Toast.Description className="flex-1 wrap-anywhere text-destructive">
             {message}
           </Toast.Description>
-          <Toast.Close className="rounded outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+          <Toast.Close className="rounded transition-transform outline-none active:scale-90 focus-visible:ring-3 focus-visible:ring-ring/50">
             <X className="size-4" aria-hidden />
             <span className="sr-only">Dismiss</span>
           </Toast.Close>

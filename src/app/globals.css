@@ -46,6 +46,35 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+
+  --animate-reveal: reveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  --animate-drop-target: drop-target 1.2s ease-in-out infinite;
+  --animate-pop: pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  --animate-draw: draw 0.4s ease-out backwards;
+
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+  }
+  @keyframes drop-target {
+    50% {
+      box-shadow: 0 0 0 6px --alpha(var(--color-blue-500) / 20%);
+    }
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+  }
+  /* For strokes with pathLength={1} and a dash array of 1. */
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
 }
 
 :root {
@@ -126,5 +155,29 @@
   }
   html {
     @apply font-sans;
+  }
+
+  /* Set by ScrollReveal. Without JavaScript, or when printed, everything shows. */
+  @media screen {
+    [data-reveal="hidden"] {
+      opacity: 0;
+    }
+    [data-reveal="shown"] {
+      animation: var(--animate-reveal);
+      animation-delay: var(--reveal-delay, 0ms);
+    }
+  }
+
+  /* Near zero instead of none, so closing dialogs still get their animationend. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      transition-delay: 0ms !important;
+    }
   }
 }

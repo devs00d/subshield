@@ -103,7 +103,7 @@ export function SubcontractorTable({ rows }: { rows: SubcontractorRow[] }) {
               aria-pressed={active}
               onClick={() => setFilter(active ? "all" : card.filter)}
               className={cn(
-                "rounded-lg border bg-card p-4 text-left outline-none hover:bg-muted/50 focus-visible:ring-3 focus-visible:ring-ring/50",
+                "rounded-lg border bg-card p-4 text-left transition duration-200 outline-none hover:-translate-y-0.5 hover:border-foreground/30 hover:shadow-md active:translate-y-0 active:scale-[0.98] focus-visible:ring-3 focus-visible:ring-ring/50",
                 active && "border-foreground bg-muted/50"
               )}
             >

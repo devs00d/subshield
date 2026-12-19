@@ -1,5 +1,6 @@
 import { Badge } from "@/components/ui/badge"
 import type { ComplianceStatus } from "@/lib/compliance"
+import { cn } from "@/lib/utils"
 
 const RED = "bg-red-100 text-red-800"
 
@@ -13,5 +14,13 @@ const STATUS: Record<ComplianceStatus, { label: string; className: string }> = {
 
 export function StatusBadge({ status }: { status: ComplianceStatus }) {
   const { label, className } = STATUS[status]
-  return <Badge className={className}>{label}</Badge>
+  return (
+    // The key replays the animation when the status changes.
+    <Badge
+      key={status}
+      className={cn("animate-in duration-300 fade-in-0 zoom-in-90", className)}
+    >
+      {label}
+    </Badge>
+  )
 }

@@ -2,12 +2,12 @@ import { Check } from "lucide-react"
 import type { Metadata } from "next"
 import Link from "next/link"
 
-import {
-  DashboardPreview,
-  ReviewPreview,
-} from "@/components/marketing/product-preview"
+import { ReviewPreview } from "@/components/marketing/product-preview"
+import { ScrollReveal } from "@/components/marketing/scroll-reveal"
+import { StatusPreview } from "@/components/marketing/status-preview"
 import { Button } from "@/components/ui/button"
 import { APP_NAME, MONTHLY_PRICE } from "@/lib/site"
+import { cn } from "@/lib/utils"
 
 export const metadata: Metadata = {
   title: {
@@ -38,11 +38,15 @@ const INCLUDED = [
   "Cancel anytime",
 ]
 
+/** Lifts the card and makes its border glow. */
+const HOVER_CARD =
+  "transition duration-300 hover:-translate-y-1 hover:border-blue-400 hover:shadow-xl hover:shadow-blue-500/15"
+
 function TrialButton({
   variant,
 }: Pick<React.ComponentProps<typeof Button>, "variant">) {
   return (
-    <Button asChild variant={variant} className="h-12 px-6 text-base">
+    <Button asChild variant={variant} className="h-12 px-6 text-base duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:ring-4 hover:shadow-blue-500/25 hover:ring-blue-400/30 active:translate-y-0">
       <Link href="/login">Start 14-day free trial</Link>
     </Button>
   )
@@ -51,28 +55,31 @@ function TrialButton({
 export default function LandingPage() {
   return (
     <>
+      <ScrollReveal />
       <section className="bg-linear-to-b from-blue-950 from-70% to-background to-70%">
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-4 pt-14 sm:px-6 sm:pt-20">
           <div className="grid justify-items-start gap-6 text-white">
-            <h1 className="max-w-4xl text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
+            <h1 className="max-w-4xl animate-reveal text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
               Never get stuck with an uninsured subcontractor again
             </h1>
-            <p className="max-w-2xl text-lg text-pretty text-blue-100">
+            <p className="max-w-2xl animate-reveal text-lg text-pretty text-blue-100 [animation-delay:100ms]">
               Subcontractors upload their insurance certificates through a link,
               with no login. AI reads the limits and dates for you to approve,
               and renewal reminders go out on their own.
             </p>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+            <div className="flex animate-reveal flex-wrap items-center gap-x-5 gap-y-3 [animation-delay:200ms]">
               <TrialButton variant="secondary" />
               <p className="text-sm text-blue-100">No credit card required</p>
             </div>
           </div>
-          <DashboardPreview />
+          <div className="animate-reveal [animation-delay:300ms]">
+            <StatusPreview />
+          </div>
         </div>
       </section>
 
       <section className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 pt-24 sm:px-6">
-        <div className="grid gap-3">
+        <div data-reveal className="grid gap-3">
           <h2 className="max-w-2xl text-3xl font-semibold tracking-tight text-balance">
             Catch the $500,000 policy when you asked for $1,000,000
           </h2>
@@ -82,17 +89,26 @@ export default function LandingPage() {
             approve it.
           </p>
         </div>
-        <ReviewPreview />
+        <div data-reveal>
+          <ReviewPreview />
+        </div>
       </section>
 
       <section
         id="how-it-works"
         className="mx-auto max-w-6xl scroll-mt-8 px-4 pt-24 sm:px-6"
       >
-        <h2 className="text-3xl font-semibold tracking-tight">How it works</h2>
-        <ol className="mt-10 grid gap-10 md:grid-cols-3">
+        <h2 data-reveal className="text-3xl font-semibold tracking-tight">
+          How it works
+        </h2>
+        <ol className="mt-10 grid gap-5 md:grid-cols-3">
           {STEPS.map((step, index) => (
-            <li key={step.title} className="border-t-2 border-blue-950 pt-5">
+            <li
+              key={step.title}
+              data-reveal
+              style={{ "--reveal-delay": `${index * 100}ms` } as React.CSSProperties}
+              className={cn("rounded-xl border p-6", HOVER_CARD)}
+            >
               <span
                 aria-hidden
                 className="text-3xl font-semibold text-blue-950 tabular-nums"
@@ -112,7 +128,7 @@ export default function LandingPage() {
         id="pricing"
         className="mx-auto grid max-w-6xl scroll-mt-8 items-center gap-10 px-4 py-24 sm:px-6 md:grid-cols-2"
       >
-        <div className="grid gap-3">
+        <div data-reveal className="grid gap-3">
           <h2 className="text-3xl font-semibold tracking-tight">
             One plan, one price
           </h2>
@@ -122,7 +138,10 @@ export default function LandingPage() {
             your data stays.
           </p>
         </div>
-        <div className="grid gap-6 rounded-xl border p-6 sm:p-8">
+        <div
+          data-reveal
+          className={cn("grid gap-6 rounded-xl border p-6 sm:p-8", HOVER_CARD)}
+        >
           <div>
             <p className="text-5xl font-semibold tracking-tight">
               {MONTHLY_PRICE}
