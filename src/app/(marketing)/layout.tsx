@@ -43,6 +43,15 @@ export default function MarketingLayout({
       <footer className="border-t">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-3 px-4 py-8 text-sm text-muted-foreground sm:px-6">
           <span className="mr-auto">{APP_NAME}</span>
+          <Link
+            href="/guides/subcontractor-coi-tracking"
+            className="hover:text-foreground"
+          >
+            COI tracking guide
+          </Link>
+          <Link href="/alternatives/mycoi" className="hover:text-foreground">
+            myCOI alternative
+          </Link>
           <Link href="/terms" className="hover:text-foreground">
             Terms
           </Link>

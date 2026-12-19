@@ -3,7 +3,14 @@ import { NextResponse, type NextRequest } from "next/server"
 
 import { publicEnv } from "@/lib/env"
 
-const PUBLIC_PATHS = ["/login", "/auth", "/terms", "/privacy"]
+const PUBLIC_PATHS = [
+  "/login",
+  "/auth",
+  "/terms",
+  "/privacy",
+  "/alternatives",
+  "/guides",
+]
 
 /**
  * Refreshes the Supabase session. Sends signed-out visitors to the login page,
@@ -68,6 +75,6 @@ export async function middleware(request: NextRequest) {
 export const config = {
   // The sub portal (/upload) and API routes do their own auth and never use a user session.
   matcher: [
-    "/((?!api/|upload/|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
+    "/((?!api/|upload/|_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
   ],
 }

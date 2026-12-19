@@ -1,19 +1,17 @@
 import { Check } from "lucide-react"
-import type { Metadata } from "next"
-import Link from "next/link"
 
 import { ReviewPreview } from "@/components/marketing/product-preview"
 import { ScrollReveal } from "@/components/marketing/scroll-reveal"
 import { StatusPreview } from "@/components/marketing/status-preview"
-import { Button } from "@/components/ui/button"
-import { APP_NAME, MONTHLY_PRICE } from "@/lib/site"
+import { TrialButton } from "@/components/marketing/trial-button"
+import { APP_NAME, MONTHLY_PRICE, pageMetadata } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
-export const metadata: Metadata = {
-  title: {
-    absolute: `${APP_NAME}: insurance certificate tracking for contractors`,
-  },
-}
+export const metadata = pageMetadata(
+  "/",
+  `${APP_NAME}: insurance certificate tracking for contractors`,
+  "Collect certificates of insurance from subcontractors through a link, check them against your requirements, and send renewal reminders automatically."
+)
 
 const STEPS = [
   {
@@ -41,16 +39,6 @@ const INCLUDED = [
 /** Lifts the card and makes its border glow. */
 const HOVER_CARD =
   "transition duration-300 hover:-translate-y-1 hover:border-blue-400 hover:shadow-xl hover:shadow-blue-500/15"
-
-function TrialButton({
-  variant,
-}: Pick<React.ComponentProps<typeof Button>, "variant">) {
-  return (
-    <Button asChild variant={variant} className="h-12 px-6 text-base duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:ring-4 hover:shadow-blue-500/25 hover:ring-blue-400/30 active:translate-y-0">
-      <Link href="/login">Start 14-day free trial</Link>
-    </Button>
-  )
-}
 
 export default function LandingPage() {
   return (

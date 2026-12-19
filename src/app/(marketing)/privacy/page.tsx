@@ -1,12 +1,14 @@
-import type { Metadata } from "next"
-
 import {
   LegalPage,
   type LegalSection,
 } from "@/components/marketing/legal-page"
-import { APP_NAME } from "@/lib/site"
+import { APP_NAME, pageMetadata } from "@/lib/site"
 
-export const metadata: Metadata = { title: "Privacy Policy" }
+export const metadata = pageMetadata(
+  "/privacy",
+  `Privacy Policy · ${APP_NAME}`,
+  `What data ${APP_NAME} collects, how it is used, and who processes it.`
+)
 
 const SECTIONS: LegalSection[] = [
   {
